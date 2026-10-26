@@ -35,7 +35,7 @@ const Navbar = () => {
           {isAuthenticated ? (
             <>
               {user?.is_superuser && (
-                <a href="http://localhost:8000/admin" className="navbar__btn-login" style={{marginRight: '10px'}} target="_blank" rel="noreferrer">Admin Panel</a>
+                <a href={typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:8000/admin' : '/admin'} className="navbar__btn-login" style={{marginRight: '10px'}} target="_blank" rel="noreferrer">Admin Panel</a>
               )}
               <Link to="/dashboard" className="navbar__btn-signup">Dashboard</Link>
             </>

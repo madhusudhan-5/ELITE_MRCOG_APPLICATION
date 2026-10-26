@@ -81,7 +81,9 @@ const Login = () => {
             }
             
             if (user?.role === 'superadmin') {
-                window.location.href = 'http://localhost:8000/admin'; // Redirect explicitly to Django admin
+                window.location.href = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+                    ? 'http://localhost:8000/admin'
+                    : '/admin'; // Redirect explicitly to Django admin
             } else if (user?.role === 'admin') {
                 navigate('/admin');
             } else {
@@ -122,7 +124,9 @@ const Login = () => {
             login(user, tokens);
             
             if (user?.role === 'superadmin') {
-                window.location.href = 'http://localhost:8000/admin';
+                window.location.href = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+                    ? 'http://localhost:8000/admin'
+                    : '/admin';
             } else if (user?.role === 'admin') {
                 navigate('/admin');
             } else {

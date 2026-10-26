@@ -12,7 +12,10 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-changeme-in-productio
 
 DEBUG = config('DEBUG', default=True, cast=bool)
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1,elitemrcog.com,www.elitemrcog.com').split(',')
+ALLOWED_HOSTS = [h.strip() for h in config('ALLOWED_HOSTS', default='localhost,127.0.0.1,187.127.138.192,elitemrcog.com,www.elitemrcog.com').split(',') if h.strip()]
+if '187.127.138.192' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append('187.127.138.192')
+
 
 # Application definition
 INSTALLED_APPS = [
@@ -129,11 +132,20 @@ SIMPLE_JWT = {
 }
 
 # ─── CORS ──────────────────────────────────────────────────────────────────────
-CORS_ALLOWED_ORIGINS = config(
+CORS_ALLOWED_ORIGINS = [o.strip() for o in config(
     'CORS_ALLOWED_ORIGINS',
-    default='http://localhost:3000,https://elitemrcog.com,https://www.elitemrcog.com'
-).split(',')
+    default='http://localhost:3000,http://187.127.138.192,https://elitemrcog.com,https://www.elitemrcog.com'
+).split(',') if o.strip()]
+if 'http://187.127.138.192' not in CORS_ALLOWED_ORIGINS:
+    CORS_ALLOWED_ORIGINS.append('http://187.127.138.192')
 CORS_ALLOW_CREDENTIALS = True
+
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in config(
+    'CSRF_TRUSTED_ORIGINS',
+    default='http://localhost:3000,http://187.127.138.192,https://elitemrcog.com,https://www.elitemrcog.com'
+).split(',') if o.strip()]
+if 'http://187.127.138.192' not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append('http://187.127.138.192')
 
 # ─── Email ─────────────────────────────────────────────────────────────────────
 EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.smtp.EmailBackend')

@@ -185,7 +185,9 @@ const Register = () => {
             login(user, tokens);
             
             if (user?.role === 'superadmin') {
-                window.location.href = 'http://localhost:8000/admin';
+                window.location.href = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+                    ? 'http://localhost:8000/admin'
+                    : '/admin';
             } else if (user?.role === 'admin') {
                 navigate('/admin');
             } else {
