@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './Hero.css';
-import heroGraduate from '../../assets/images/heromentors.png';
+import heroMentor from '../../assets/images/hero_deepika.png';
 
 
 const Hero = () => {
@@ -32,11 +32,11 @@ const Hero = () => {
 
                 {/* Right Visual */}
                 <div className="hero__visual">
-                    {/* Graduate photo background */}
+                    {/* Mentor photo background */}
                     <div className="hero__photo-wrap">
                         <img
-                            src={heroGraduate}
-                            alt="MRCOG Graduate"
+                            src={heroMentor}
+                            alt="Dr. Deepika Babu"
                             className="hero__photo hero__photo--graduate"
                         />
                     </div>

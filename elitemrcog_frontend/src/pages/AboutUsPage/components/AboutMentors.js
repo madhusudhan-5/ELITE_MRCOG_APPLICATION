@@ -1,7 +1,6 @@
 import React from 'react';
 
 import deepikaImg from '../../../assets/images/DeepikaBabu.jpg';
-import sanaImg from '../../../assets/images/SanaFatima.jpg';
 
 const mentors = [
     {
@@ -9,12 +8,6 @@ const mentors = [
         role: "Co-founder & Chief Mentor",
         bio: "Dr. Deepika Babu is passionate about simplifying MRCOG Part 3 through structured teaching, real exam recalls, and personalised mentorship. Her practical, examiner-focused approach helps candidates build confidence, communication skills, and clinical reasoning for exam success.",
         image: deepikaImg
-    },
-    {
-        name: "Dr. Sana Fatima",
-        role: "Co-founder & Chief Mentor",
-        bio: "Dr. Sana Fathima is dedicated to helping candidates excel through clear communication, supportive mentoring, and evidence-based teaching. Her calm, student-centred approach empowers doctors to perform confidently in the MRCOG Part 3 examination.",
-        image: sanaImg
     }
 ];
 
