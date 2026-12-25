@@ -53,7 +53,17 @@ python manage.py collectstatic --noinput
 # 4. Restart Services
 echo "Restarting Services..."
 sudo cp $APP_DIR/deploy/gunicorn.service /etc/systemd/system/gunicorn.service
-sudo cp $APP_DIR/deploy/nginx.conf /etc/nginx/sites-available/elitemrcog
+
+# Configure Nginx for elitemrcog.com (preserve/enable HTTPS if Let's Encrypt certs exist)
+if [ -f "/etc/letsencrypt/live/elitemrcog.com/fullchain.pem" ] && [ -f "/etc/letsencrypt/live/elitemrcog.com/privkey.pem" ]; then
+    echo "SSL certificates found for elitemrcog.com — applying HTTPS Nginx config..."
+    sudo cp $APP_DIR/deploy/nginx-ssl.conf /etc/nginx/sites-available/elitemrcog
+else
+    echo "No SSL certificates found yet — applying HTTP Nginx config for elitemrcog.com..."
+    echo "Run 'sudo certbot --nginx -d elitemrcog.com -d www.elitemrcog.com' once DNS points to this server."
+    sudo cp $APP_DIR/deploy/nginx.conf /etc/nginx/sites-available/elitemrcog
+fi
+
 sudo ln -sf /etc/nginx/sites-available/elitemrcog /etc/nginx/sites-enabled/
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo systemctl daemon-reload

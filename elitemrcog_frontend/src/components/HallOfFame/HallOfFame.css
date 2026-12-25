@@ -1,0 +1,397 @@
+/* =====================
+   Hall of Fame Section
+   ===================== */
+
+.hof {
+    background: var(--color-white);
+    padding: var(--space-16) 0 var(--space-16);
+    font-family: var(--font-family);
+}
+
+/* Header */
+.hof__header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+}
+
+.hof__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: var(--space-4);
+}
+
+.hof__eyebrow-line {
+    width: 68px;
+    height: 1px;
+    background: #8D96B2;
+    display: inline-block;
+}
+
+.hof__eyebrow-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: #464E6B;
+    text-transform: uppercase;
+}
+
+.hof__eyebrow-icon {
+    flex-shrink: 0;
+}
+
+.hof__heading {
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    font-weight: 800;
+    color: var(--color-navy);
+    line-height: 1.2;
+    margin-bottom: var(--space-3);
+    letter-spacing: -0.015em;
+}
+
+.hof__heading-accent {
+    color: #54C4A8;
+}
+
+.hof__subheading {
+    font-size: var(--font-size-lg);
+    color: #4F5670;
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.hof__subheading strong {
+    color: #363C57;
+    font-weight: 700;
+}
+
+/* Architectural Cross-Band Stage */
+.hof__stage {
+    position: relative;
+    background: #EAECF4;
+    padding: var(--space-12) 0 var(--space-16);
+    overflow: hidden;
+}
+
+.hof__stage-band {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hof__stage-band--vertical {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 112px;
+    background: rgba(196, 200, 224, 0.42);
+}
+
+.hof__stage-band--horizontal {
+    left: 50%;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 112px;
+    background: rgba(196, 200, 224, 0.42);
+}
+
+.hof__stage-inner {
+    position: relative;
+    z-index: 1;
+}
+
+/* Grid Layout */
+.hof__grid {
+    display: grid;
+    grid-template-columns: 1.03fr 1fr;
+    gap: 32px;
+    align-items: stretch;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+/* Featured Left Card */
+.hof__featured-card {
+    background: var(--color-white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 32px rgba(47, 50, 125, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.hof__featured-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px rgba(47, 50, 125, 0.13);
+}
+
+.hof__featured-media {
+    width: 100%;
+    height: 290px;
+    overflow: hidden;
+    background: #E2E6F0;
+}
+
+.hof__featured-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.hof__featured-card:hover .hof__featured-img {
+    transform: scale(1.02);
+}
+
+.hof__featured-body {
+    padding: var(--space-6) var(--space-8) var(--space-8);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+}
+
+/* Right Side Stack */
+.hof__side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+.hof__side-card {
+    background: var(--color-white);
+    border-radius: 20px;
+    padding: var(--space-6);
+    box-shadow: 0 10px 32px rgba(47, 50, 125, 0.08);
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    flex: 1;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.hof__side-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(47, 50, 125, 0.12);
+}
+
+.hof__side-media {
+    width: 158px;
+    height: 176px;
+    border-radius: 14px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #E2E6F0;
+}
+
+.hof__side-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.hof__side-card:hover .hof__side-img {
+    transform: scale(1.03);
+}
+
+.hof__side-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Shared Badge & Typography */
+.hof__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    border-radius: var(--radius-full);
+    background: #EAF8F4;
+    color: #21816B;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.hof__student-name {
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    line-height: 1.25;
+    margin: 2px 0;
+}
+
+.hof__student-name--featured {
+    font-size: 1.42rem;
+    margin-top: 8px;
+    margin-bottom: 6px;
+}
+
+.hof__student-meta {
+    font-size: 0.94rem;
+    color: #555D75;
+    font-weight: 400;
+    margin-bottom: 4px;
+}
+
+.hof__student-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #555D75;
+    margin-top: 4px;
+    margin-bottom: var(--space-5);
+}
+
+.hof__story-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #1D223D;
+    border-bottom: 1.5px solid #1D223D;
+    padding-bottom: 2px;
+    margin-top: 6px;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.hof__story-link:hover {
+    color: var(--color-teal-dark);
+    border-color: var(--color-teal-dark);
+}
+
+/* Footer CTA overlapping stage bottom */
+.hof__footer {
+    position: relative;
+    z-index: 2;
+    margin-top: -28px;
+    text-align: center;
+}
+
+.hof__footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hof__cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #1F243D;
+    color: var(--color-white);
+    font-size: 0.96rem;
+    font-weight: 600;
+    padding: 15px 36px;
+    border-radius: var(--radius-full);
+    box-shadow: 0 8px 24px rgba(29, 34, 61, 0.22);
+    transition: background var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.hof__cta-btn:hover {
+    background: var(--color-navy);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(47, 50, 125, 0.28);
+}
+
+.hof__disclaimer {
+    margin-top: var(--space-5);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #6B7280;
+}
+
+/* =====================
+   Responsive Breakpoints
+   ===================== */
+@media (max-width: 992px) {
+    .hof__grid {
+        grid-template-columns: 1fr;
+        max-width: 660px;
+        margin: 0 auto;
+    }
+
+    .hof__stage-band--vertical {
+        left: 44%;
+        width: 12%;
+    }
+
+    .hof__stage-band--horizontal {
+        left: 0;
+        top: 52%;
+    }
+}
+
+@media (max-width: 640px) {
+    .hof {
+        padding: var(--space-12) 0 var(--space-12);
+    }
+
+    .hof__eyebrow-line {
+        width: 36px;
+    }
+
+    .hof__eyebrow-content {
+        font-size: 0.76rem;
+        letter-spacing: 0.12em;
+    }
+
+    .hof__subheading {
+        font-size: var(--font-size-base);
+    }
+
+    .hof__stage {
+        padding: var(--space-8) 0 var(--space-12);
+    }
+
+    .hof__featured-media {
+        height: 220px;
+    }
+
+    .hof__featured-body {
+        padding: var(--space-5);
+    }
+
+    .hof__side-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: var(--space-5);
+        gap: var(--space-4);
+    }
+
+    .hof__side-media {
+        width: 100%;
+        height: 220px;
+    }
+
+    .hof__student-name,
+    .hof__student-name--featured {
+        font-size: 1.2rem;
+    }
+
+    .hof__cta-btn {
+        padding: 13px 28px;
+        font-size: 0.9rem;
+    }
+}

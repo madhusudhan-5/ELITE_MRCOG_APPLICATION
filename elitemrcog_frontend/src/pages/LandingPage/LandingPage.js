@@ -6,7 +6,9 @@ import Hero from '../../components/Hero/Hero';
 import ChoosePath from '../../components/ChoosePath/ChoosePath';
 import Features from '../../components/Features/Features';
 import Expertise from '../../components/Expertise/Expertise';
+import HallOfFame from '../../components/HallOfFame/HallOfFame';
 import Pricing from '../../components/Pricing/Pricing';
+import VoicesOfCommunity from '../../components/VoicesOfCommunity/VoicesOfCommunity';
 import Testimonials from '../../components/Testimonials/Testimonials';
 import News from '../../components/News/News';
 import Footer from '../../components/Footer/Footer';
@@ -32,8 +34,10 @@ const LandingPage = () => {
                 <ChoosePath />
                 <Curriculum />
                 <Features />
+                <HallOfFame />
                 <Expertise />
                 <Pricing />
+                <VoicesOfCommunity />
                 <Testimonials />
                 <FAQ />
                 <News />

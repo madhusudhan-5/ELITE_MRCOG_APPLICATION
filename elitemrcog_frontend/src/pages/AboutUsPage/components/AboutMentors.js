@@ -16,8 +16,8 @@ const AboutMentors = () => {
         <section className="about-section about-mentors">
             <div className="mentors-header">
                 <div className="mentors-title-group">
-                    <span className="mentors-subtitle">CURATORS OF SUCCESS</span>
-                    <h2 className="mentors-title">The Minds Behind Elite MRCOG</h2>
+                    <span className="mentors-subtitle">CURATOR OF SUCCESS</span>
+                    <h2 className="mentors-title">The Mind Behind Elite MRCOG</h2>
                 </div>
                 <p className="mentors-desc">
                     Crafting doctors into confident specialists through dedicated, one-on-one mentorship.

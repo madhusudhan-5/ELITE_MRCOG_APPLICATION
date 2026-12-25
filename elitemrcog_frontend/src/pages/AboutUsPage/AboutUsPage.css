@@ -500,3 +500,20 @@
     font-size: 8rem;
   }
 }
+
+@media (max-width: 768px) {
+  .mentor-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .mentor-img {
+    width: 100%;
+    height: 300px;
+  }
+
+  .mentor-info {
+    width: 100%;
+    padding: 24px 20px;
+  }
+}
